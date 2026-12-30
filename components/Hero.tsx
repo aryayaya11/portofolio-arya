@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 import { useLanguage } from "@/components/LanguageContext";
+import Image from "next/image";
 import { ArrowRight, ChevronDown, Download } from "lucide-react";
 import { useState, useEffect, MouseEvent as ReactMouseEvent } from "react";
 
@@ -100,13 +101,13 @@ export default function Hero() {
           {/* Subtitle / Intro with Typewriter */}
           <motion.div
             variants={itemVariants}
-            className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 mb-6 font-medium tracking-wide h-8"
+            className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 mb-6 font-medium tracking-wide min-h-14 sm:min-h-8"
           >
             {language === 'en' ? 'I am a ' : 'Saya seorang '}
             <Typewriter words={
               language === 'en' 
-                ? [personalInfo.major, "Business Intelligence Analyst", "Data Storyteller"]
-                : [personalInfo.major, "Analis Business Intelligence", "Pencerita Data"]
+                ? [`${personalInfo.major} Student`, "Business Intelligence Analyst", "Data Storyteller"]
+                : [`Mahasiswa ${personalInfo.major}`, "Analis Business Intelligence", "Pencerita Data"]
             } />
           </motion.div>
 
@@ -115,8 +116,8 @@ export default function Hero() {
             className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed mb-10 transition-colors duration-300"
           >
             {language === 'en'
-              ? `Combining strategic financial leadership with advanced analytics to engineer robust, data-driven solutions in ${personalInfo.location}.`
-              : `Menggabungkan kepemimpinan finansial strategis dengan analitik canggih untuk merekayasa solusi berbasis data yang kuat di ${personalInfo.location}.`
+              ? `Combining strategic financial leadership with advanced analytics to engineer robust, data-driven solutions in ${personalInfo.location}. Currently a web developer intern at AirNav Indonesia.`
+              : `Menggabungkan kepemimpinan finansial strategis dengan analitik canggih untuk merekayasa solusi berbasis data yang kuat di ${personalInfo.location}. Saat ini magang sebagai web developer di AirNav Indonesia.`
             }
           </motion.p>
 
@@ -153,8 +154,12 @@ export default function Hero() {
           >
             <div className="relative w-full">
               <div className="aspect-square w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-200 dark:bg-zinc-800 shadow-2xl relative z-10 group">
-                <img 
+                <Image 
                   src="/about/about-4.jpg" 
+                  width={896}
+                  height={896}
+                  sizes="(min-width: 640px) 448px, 100vw"
+                  preload
                   alt={personalInfo.name} 
                   className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                 />
@@ -177,7 +182,7 @@ export default function Hero() {
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
         >
-          <a href="#about" onClick={handleScroll} className="text-zinc-400 dark:text-zinc-600 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer">
+          <a href="#about" aria-label={language === "en" ? "Scroll to About" : "Ke bagian Tentang"} onClick={handleScroll} className="text-zinc-400 dark:text-zinc-600 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer">
             <ChevronDown className="w-6 h-6" />
           </a>
         </motion.div>

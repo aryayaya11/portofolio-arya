@@ -40,6 +40,38 @@ export const stats = [
 
 export const experiences = [
   {
+    id: "airnav",
+    role: "Web Developer Intern",
+    organization: "AirNav Indonesia, Cabang Surabaya",
+    period: "Desember 2026 - Sekarang",
+    type: "Magang",
+    images: [],
+    responsibilities: [
+      "Membuat aplikasi web untuk divisi Operasi.",
+      "Membuat dashboard dan halaman laporan untuk data operasional, serta alat bantu internal untuk pekerjaan harian tim.",
+    ],
+    color: "from-sky-500/20 to-blue-500/20",
+    accentColor: "bg-sky-500",
+  },
+  {
+    id: "asprak-basis-data",
+    role: "Asisten Praktikum Basis Data",
+    organization: "Universitas Airlangga",
+    period: "2026",
+    type: "Akademik",
+    images: [
+      "/experiences/asprak/asprak-1.jpg"
+    ],
+    responsibilities: [
+      "Membimbing 50 mahasiswa Sains Data selama satu semester penuh dalam praktikum Basis Data pada mata kuliah 4 SKS.",
+      "Mendampingi mahasiswa membangun sistem informasi CRUD dengan Laravel dan arsitektur MVC, dari rancangan database hingga menjadi aplikasi yang berfungsi.",
+      "Mendukung sesi praktikum tentang data warehouse, pemodelan data multidimensional, dan OLAP untuk pengambilan keputusan analitis.",
+      "Memperkuat pemahaman mahasiswa tentang indexing, performa database, dan NoSQL, termasuk MongoDB, XML, dan graph database.",
+    ],
+    color: "from-cyan-500/20 to-sky-500/20",
+    accentColor: "bg-cyan-500",
+  },
+  {
     id: "kombo-ftmm",
     role: "Bendahara",
     organization: "KOMBO FTMM",
@@ -287,7 +319,7 @@ def get_next_card():
       { name: "Framer Motion", iconUrl: "https://cdn.simpleicons.org/framer/0055FF", color: "#0055FF" },
       { name: "React", iconUrl: "https://cdn.simpleicons.org/react/61DAFB", color: "#61DAFB" },
     ],
-    problem: "Berdasarkan data mining terhadap **554 tweet bersih dari media sosial X (Twitter)**, ditemukan **173 tweet (31,6%)** merupakan keluhan layanan laundry konvensional. Keluhan terbesar: **kualitas cucian buruk (25,73%)**, **keterlambatan penyelesaian (21,05%)**, **barang hilang/kurang (15,20%)**, harga (13,45%), dan lupa mengambil laundry (12,28%). Akar masalah: belum adanya sistem digital yang mengintegrasikan pencatatan transaksi, pemantauan status, dan komunikasi pelanggan dalam satu platform.",
+    problem: "Berdasarkan data mining terhadap **554 tweet bersih dari media sosial X (Twitter)**, ditemukan **173 tweet** merupakan keluhan layanan laundry konvensional. Keluhan terbesar: **kualitas cucian buruk (25,73%)**, **keterlambatan penyelesaian (21,05%)**, **barang hilang/kurang (15,20%)**, harga (13,45%), dan lupa mengambil laundry (12,28%). Akar masalah: belum adanya sistem digital yang mengintegrasikan pencatatan transaksi, pemantauan status, dan komunikasi pelanggan dalam satu platform.",
     action: [
       "Merancang **arsitektur platform WashTrack berbasis Next.js App Router** dengan 3 portal: Dashboard Kasir (`/dashboard`), Portal Tracking Mandiri Pelanggan (`/track`), dan Struk Digital (`/pay/[id]`)",
       "Mengimplementasikan **alur status laundry dinamis** yang menyesuaikan tahapan otomatis berdasarkan jenis layanan pilihan (Cuci Setrika → 5 tahap, Setrika Saja → 3 tahap, Cuci/Cuci Lipat → 4 tahap)",
@@ -299,7 +331,7 @@ def get_next_card():
     ],
     result: [
       "Platform berhasil mengimplementasikan **alur kerja kasir end-to-end** — dari input order, update status bertahap, hingga konfirmasi pengambilan melalui scan QR",
-      "Pelanggan dapat **memantau status cucian secara real-time** dari ponsel tanpa perlu mengunduh aplikasi atau membuat akun",
+      "Pelanggan dapat **memantau status cucian secara real-time** di browser tanpa perlu mengunduh aplikasi atau membuat akun",
       "**Notifikasi WhatsApp otomatis dua arah** berhasil diimplementasikan: saat order masuk (tanda terima + link tracking) dan saat cucian siap diambil (konfirmasi + QRIS)",
       "QR Scanner kustom berhasil berjalan **tanpa library berat** — jsQR + downscaling frame mempertahankan akurasi decode bahkan di perangkat low-end",
       "Status laundry tersinkronisasi **secara instan antar tab browser** via StorageEvent API, membuktikan arsitektur serverless tanpa WebSocket",
@@ -308,7 +340,7 @@ def get_next_card():
     keyResults: [
       "QR Code Scanner Kustom Tanpa Library Berat: Membangun decoder kamera berbasis jsQR dengan downscaling cerdas untuk performa tinggi di perangkat low-end",
       "Notifikasi WhatsApp Otomatis Dua Arah: Mengintegrasikan deep link API dengan template pesan emoji-safe untuk tanda terima order & konfirmasi siap ambil",
-      "Real-Time Cross-Tab Status Sync: Menerapkan sinkronisasi live tanpa WebSocket menggunakan StorageEvent API, memungkinkan pelanggan pantau cucian dari jarak jauh",
+      "Real-Time Cross-Tab Status Sync: Menerapkan sinkronisasi live tanpa WebSocket menggunakan StorageEvent API, sehingga halaman kasir dan pelanggan selalu sama",
     ],
     github: "https://github.com/aryayaya11/washtrack",
     demo: null,
@@ -397,7 +429,7 @@ useEffect(() => {
       "Mengimplementasikan **tata letak responsif penuh** dengan custom CSS agar optimal diakses dari perangkat desktop, tablet, maupun mobile",
     ],
     result: [
-      "Mengidentifikasi hilangnya total tutupan hutan seluas **39.683 Ha** di Provinsi Aceh pada tahun 2025 yang berdampak langsung terhadap **1.136 desa**",
+      "Mengidentifikasi hilangnya total tutupan hutan seluas **39.683 Ha** di Provinsi Aceh pada tahun 2025, serta **1.136 desa** yang terdampak bencana",
       "Mengklasifikasikan 23 kabupaten/kota secara dinamis — mendeteksi **Bener Meriah dalam status Darurat Pengawasan** (kehilangan hutan >= Q3 dan bencana >= Q3)",
       "Menemukan bahwa **kebakaran hutan/lahan** mendominasi kejadian bencana dengan proporsi **64,8%** dari seluruh bencana relevan",
       "Menyoroti risiko ketahanan pangan di **Aceh Utara** yang menempati peringkat pertama produksi padi meskipun berstatus Waspada akibat kerawanan bencana",
@@ -458,7 +490,7 @@ useEffect(() => {
     teamType: "Proyek Kelompok",
     roleInGroup: "Developer Streamlit & Analis Risiko",
     myImpact: "Merancang dan membangun dasbor Streamlit, melakukan analisis matriks risiko-keuntungan multi-dimensi (GWP vs Klaim), serta memetakan karakteristik risiko klaim untuk setiap lini bisnis.",
-    whatILearned: "Belajar menerapkan konsep pemodelan aktuaria pada dataset besar (156k+ polis) menggunakan Python, mengelola state aplikasi modular, dan merancang dasbor BI untuk eksekutif.",
+    whatILearned: "Belajar menerapkan konsep pemodelan aktuaria pada dataset polis berukuran besar menggunakan Python, mengelola state aplikasi modular, dan merancang dasbor BI untuk eksekutif.",
     images: [
       "/projects/axa/desktop/cover.png",
       "/projects/axa/ppt/slide-1.png",
@@ -488,7 +520,7 @@ useEffect(() => {
       { name: "Plotly", iconUrl: "https://cdn.simpleicons.org/plotly/3F4F75", color: "#3F4F75" },
       { name: "Pandas", iconUrl: "https://cdn.simpleicons.org/pandas/150458", color: "#150458" },
     ],
-    problem: "AXA Insurance memiliki portofolio besar sebanyak **156.301 polis aktif** namun tidak memiliki alat terpadu untuk mengevaluasi profitabilitas, menilai ROI reasuransi, atau **mendeteksi pencilan klaim ekstrem/penipuan**. Laporan Excel statis membuat **pengambilan keputusan real-time menjadi tidak mungkin** bagi para eksekutif.",
+    problem: "AXA Insurance memiliki **portofolio polis yang besar** namun tidak memiliki alat terpadu untuk mengevaluasi profitabilitas, menilai ROI reasuransi, atau **mendeteksi pencilan klaim ekstrem/penipuan**. Laporan Excel statis membuat **pengambilan keputusan real-time menjadi tidak mungkin** bagi para eksekutif.",
     action: [
       "Merekayasa **aplikasi web Streamlit** dengan 7 studi kasus analitis berurutan yang dapat dinavigasi dari bilah sisi (sidebar) persisten",
       "Membangun **Matriks Risiko-Imbalan (Risk-Reward Matrix)** interaktif (GWP vs. Total Claim) yang mengklasifikasikan segmen ke dalam Cash Cow, High Risk-Return, Low Performer, dan Bleeding",
@@ -499,16 +531,16 @@ useEffect(() => {
       "Mengemas **arsitektur modular** (app.py, components.py, config.py) untuk pemeliharaan yang mudah",
     ],
     result: [
-      "KPI portofolio yang dilacak: 156.301 polis aktif · **GWP Rp 2,51 Triliun** · rasio kerugian campuran 49,3%",
-      "Matriks risiko-imbalan mengungkap **Cabang K menyumbang ~47% premi nasional** — sebuah risiko konsentrasi yang ekstrem",
-      "COB 4, 6, dan 7 teridentifikasi sebagai **segmen 'Bleeding'**, di mana klaim jauh melebihi pendapatan premi",
-      "Reasuransi menurunkan Gross LR menjadi Net LR 45,79% (**↓3,55 pp**) — tetapi mengorbankan Margin Underwriting sebesar Rp 353,29 Miliar",
-      "**Deteksi outlier IQR** menandai klaim ekstrem; Channel B menunjukkan **0% cadangan outstanding** (risiko under-reserving)",
-      "Indikator awal penipuan: persentase klaim yang signifikan muncul dalam **30 hari pertama sejak polis berlaku**",
+      "KPI portofolio dalam satu tampilan: polis aktif, **gross written premium (GWP)**, dan rasio kerugian campuran",
+      "Matriks risiko-imbalan menunjukkan di mana premi terpusat, sehingga **risiko konsentrasi** per cabang dan channel mudah terlihat",
+      "Segmen yang klaimnya melebihi pendapatan premi ditandai sebagai **'Bleeding'** untuk ditinjau",
+      "Tampilan reasuransi membandingkan **Gross LR dan Net LR** beserta biayanya terhadap margin underwriting",
+      "**Deteksi outlier IQR** menandai klaim ekstrem dan kemungkinan under-reserving per channel",
+      "Indikator awal penipuan memantau klaim yang masuk dalam **30 hari pertama sejak polis berlaku**",
     ],
     keyResults: [
-      "Prapemrosesan Skala Besar 156.301 Polis: Mengoptimalkan visualisasi portofolio premi aktif di dashboard Streamlit aktuaria",
-      "Pemetaan Profitabilitas Rp 2,51T GWP: Mendeteksi rasio klaim ekstrim (under-reserving) dan performa profit cabang nasional",
+      "Prapemrosesan Data Polis Skala Besar: Mengoptimalkan visualisasi portofolio premi aktif di dashboard Streamlit aktuaria",
+      "Pemetaan Profitabilitas GWP: Mendeteksi rasio klaim ekstrim (under-reserving) dan performa profit cabang nasional",
       "7 Kasus Analitis Aktuaria Terintegrasi: Memodelkan vintage, deteksi outlier klaim IQR, dan efektivitas margin reasuransi",
     ],
     github: null,
@@ -693,7 +725,7 @@ filtered_df['Matrix Category'] = filtered_df.apply(
     result: [
       "Berhasil mengumpulkan dataset bersih sebanyak **304 data hotel di Surabaya** setelah melalui pembersihan data pencilan dan nilai kosong",
       "Mensegmentasikan pasar hotel menjadi **3 kelas segmentasi**: Cluster 0 (Murah: ≤ Rp 182.993,25), Cluster 1 (Menengah: Rp 182.993,25 - Rp 285.998,50), dan Cluster 2 (Mahal: ≥ Rp 285.998,50)",
-      "Meningkatkan akurasi prediksi secara signifikan dari baseline Random Forest (R² 55,99%) menjadi **Gradient Boosting Regressor dengan akurasi R² 80,11%** dan RMSE **Rp 100.719,52**",
+      "Meningkatkan akurasi prediksi secara signifikan dari baseline Random Forest (R² 55,99%) menjadi **Gradient Boosting Regressor (R² 80,11%)** dan RMSE **Rp 100.719,52**",
       "Menghindari *target leakage* secara efektif dengan memisahkan variabel harga target dari rekayasa fitur brand hotel (`is_budget`, `is_midscale`, `is_premium`) dan fitur interaksi",
       "Menemukan bahwa variabel brand premium (`is_premium`) serta fitur interaksi (`rating_x_log_review` dan `fasilitas_x_rating`) memberikan kontribusi kepentingan fitur (*feature importance*) terbesar",
       "Menyajikan visualisasi evaluasi performa model yang membandingkan sebaran harga klaster, visualisasi Elbow/Silhouette, kontribusi fitur, serta sebaran harga aktual vs prediksi",
@@ -791,10 +823,10 @@ filtered_df['Matrix Category'] = filtered_df.apply(
       "Melakukan analisis tren rating bulanan, korelasi volume vs rating, peta kata kunci dominan, dan analisis responsivitas dukungan pengembang (*developer responsiveness*)",
     ],
     result: [
-      "**Klasterisasi K-Means (5 Klaster)**: Mensegmentasikan ulasan ke dalam 3 klaster kepuasan tinggi (Klaster 0, 1, 2, 4 dengan rating rata-rata >4,8★) dan 1 klaster keluhan teknis mayoritas (Klaster 3 berisi **33.035 ulasan** dengan rating rata-rata **2,85★** terkait error, login, update, dan transfer)",
+      "**Klasterisasi K-Means (5 Klaster)**: Mensegmentasikan ulasan ke dalam 4 klaster kepuasan tinggi (Klaster 0, 1, 2, 4 dengan rating rata-rata >4,8★) dan 1 klaster keluhan teknis mayoritas (Klaster 3 berisi **33.035 ulasan** dengan rating rata-rata **2,85★** terkait error, login, update, dan transfer)",
       "**Polarisasi Sentimen Biner**: Menemukan polarisasi ekstrem di mana **65,6%** pengguna memberikan rating **5★** (puas kestabilan umum) dan **22,2%** memberikan rating **1★** (mengalami kendala fatal), dengan sangat sedikit ulasan netral di antaranya",
       "**Identifikasi Outage & Crash HP Spesifik**: Mendeteksi anomali rating bulanan terendah (**2,01★**) pada Mei 2023 akibat gangguan sistem IT nasional BSI, serta mendeteksi lonjakan keluhan crash berkelanjutan sepanjang tahun 2024 pada tipe HP tertentu (seperti Samsung A13) setelah rilis pembaruan versi `6.22.1` dan `6.22.3`",
-      "**Analisis Masalah Utama Pengguna**: Memetakan kata kunci keluhan di mana isu *Error & Crashes* dikeluhkan oleh 7,8% ulasan (avg rating **1,92**), disusul kendala *Login & Akses* (5,3%, avg rating **2,12**), masalah *SMS OTP* dengan rating terendah (2,4%, avg rating **1,66** akibat pulsa terpotong tanpa OTP masuk), serta resistensi migrasi ke aplikasi *BYOND* (0,8%, avg rating **2,66**)",
+      "**Analisis Masalah Utama Pengguna**: Memetakan kata kunci keluhan di mana isu *Error & Crashes* dikeluhkan oleh 7,8% ulasan (avg rating **1,92**), disusul masalah *Saldo & Akun* (6,5%, avg rating **2,52**), kendala *Login & Akses* (5,3%, avg rating **2,12**), masalah *SMS OTP* dengan rating terendah (2,4%, avg rating **1,66** akibat pulsa terpotong tanpa OTP masuk), serta resistensi migrasi ke aplikasi *BYOND* (0,8%, avg rating **2,66**)",
       "**Evaluasi Dukungan Developer**: Menemukan tingkat respons pengembang yang sangat aktif dengan membalas **99,86%** dari total ulasan, memprioritaskan keluhan kritis dengan membalas **99,6%** ulasan bintang 1 dan **99,9%** ulasan bintang 2 (rata-rata waktu tanggapan 2,36 hari)",
     ],
     keyResults: [
@@ -904,7 +936,7 @@ df['clean_content'] = df['content'].apply(preprocess_text_fast)`
       "Menunjukkan **pertukaran (trade-off) antara kompleksitas model dan generalisasi** di ketiga arsitektur yang berbeda",
     ],
     keyResults: [
-      "Akurasi Model XGBoost 99,12% (Train): Melatih model klasifikasi biner berbasis TF-IDF untuk membedakan teks manusia vs buatan AI",
+      "Akurasi Model XGBoost 83,28% (Test): Melatih model klasifikasi biner berbasis TF-IDF untuk membedakan teks manusia vs buatan AI",
       "Benchmark 3 Arsitektur Klasifikasi: Membandingkan performa XGBoost dengan transformer canggih BERT dan DistilBERT",
       "Prapemrosesan & Evaluasi 4.051 Sampel: Melakukan pembersihan teks, visualisasi EDA sebaran kata, dan analisis matriks kebingungan",
     ],
@@ -1064,7 +1096,22 @@ export const certifications = [
     ],
     color: "from-emerald-500/20 to-teal-500/20",
     badgeColor: "bg-emerald-500/20 text-emerald-500 border-emerald-500/30",
-  }
+  },
+  {
+    id: "cisco-intro-cybersecurity",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    year: "2026",
+    images: ["/certifications/cisco/introduction-to-cybersecurity.jpg"],
+    topics: [
+      "Dasar Keamanan Siber",
+      "Ancaman, Serangan & Kerentanan",
+      "Keamanan Diri di Internet",
+      "Keamanan Organisasi",
+    ],
+    color: "from-cyan-500/20 to-blue-500/20",
+    badgeColor: "bg-cyan-500/20 text-cyan-500 border-cyan-500/30",
+  },
 ];
 
 export const awards = [

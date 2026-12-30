@@ -177,7 +177,7 @@ function MarqueeRow({ items, direction, speed = 30 }: { items: TechIcon[], direc
               src={tech.iconUrl}
               alt={tech.name}
               draggable="false"
-              className="w-5 h-5 sm:w-6 sm:h-6 object-contain opacity-70 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0 pointer-events-none"
+              className={`w-5 h-5 sm:w-6 sm:h-6 object-contain opacity-70 group-hover:opacity-100 transition-opacity grayscale group-hover:grayscale-0 pointer-events-none ${tech.color === "#ffffff" ? "invert dark:invert-0" : ""}`}
             />
             <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 tracking-wide">{tech.name}</span>
           </div>

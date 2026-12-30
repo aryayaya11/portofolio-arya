@@ -40,6 +40,38 @@ export const stats = [
 
 export const experiences = [
   {
+    id: "airnav",
+    role: "Web Developer Intern",
+    organization: "AirNav Indonesia, Surabaya Branch",
+    period: "December 2026 - Present",
+    type: "Internship",
+    images: [],
+    responsibilities: [
+      "Build web applications for the Operations division.",
+      "Make dashboards and reporting pages for operational data, and internal tools for the team's daily work.",
+    ],
+    color: "from-sky-500/20 to-blue-500/20",
+    accentColor: "bg-sky-500",
+  },
+  {
+    id: "asprak-basis-data",
+    role: "Teaching Assistant — Database Lab",
+    organization: "Universitas Airlangga",
+    period: "2026",
+    type: "Academic",
+    images: [
+      "/experiences/asprak/asprak-1.jpg"
+    ],
+    responsibilities: [
+      "Guided 50 Data Science undergraduates through a full semester of hands-on database labs in a 4-credit course.",
+      "Coached students in building CRUD information systems with Laravel and MVC architecture, turning database designs into working applications.",
+      "Supported lab sessions on data warehousing, multidimensional data modeling, and OLAP for analytical decision-making.",
+      "Strengthened students' grasp of indexing, database performance, and NoSQL, including MongoDB, XML, and graph databases.",
+    ],
+    color: "from-cyan-500/20 to-sky-500/20",
+    accentColor: "bg-cyan-500",
+  },
+  {
     id: "kombo-ftmm",
     role: "Treasurer",
     organization: "KOMBO FTMM",
@@ -287,19 +319,19 @@ def get_next_card():
       { name: "Framer Motion", iconUrl: "https://cdn.simpleicons.org/framer/0055FF", color: "#0055FF" },
       { name: "React", iconUrl: "https://cdn.simpleicons.org/react/61DAFB", color: "#61DAFB" },
     ],
-    problem: "Data mining of **554 clean tweets from X (Twitter)** revealed that **173 tweets (31.6%)** contained complaints about conventional laundry services. The top complaints: **poor wash quality (25.73%)**, **late completion (21.05%)**, **lost/missing items (15.20%)**, high pricing (13.45%), and forgetting to pick up laundry (12.28%). Root cause: no digital system exists that integrates transaction recording, status tracking, and customer communication in one platform.",
+    problem: "Data mining of **554 clean tweets from X (Twitter)** revealed that **173 tweets** contained complaints about conventional laundry services. The top complaints: **poor wash quality (25.73%)**, **late completion (21.05%)**, **lost/missing items (15.20%)**, high pricing (13.45%), and forgetting to pick up laundry (12.28%). Root cause: no digital system exists that integrates transaction recording, status tracking, and customer communication in one platform.",
     action: [
       "Designed the **WashTrack platform architecture with Next.js App Router** — 3 portals: Cashier Dashboard (`/dashboard`), Customer Self-Tracking Portal (`/track`), and Digital Receipt (`/pay/[id]`)",
       "Implemented a **dynamic laundry status workflow** that auto-adjusts stages based on service type (Wash & Iron → 5 stages, Iron Only → 3 stages, Wash/Fold → 4 stages)",
       "Built a **custom jsQR-based camera QR Code scanner** with smart frame downscaling for high performance on low-end devices, including a 1.5-second anti-double-firing cooldown",
       "Integrated **two-way automated WhatsApp notifications** via deep link API with emoji-safe formatting (`String.fromCodePoint`) — directly responding to the team's research findings on late completions & lack of status updates",
-      "Implemented **real-time cross-tab status synchronization** using LocalStorage + StorageEvent API — no backend required — so customers can monitor laundry progress live from any device",
+      "Implemented **real-time cross-tab status synchronization** using LocalStorage + StorageEvent API — no backend required — so a status change in the cashier tab shows up live in the customer's tab",
       "Developed an **interactive digital receipt** (`/pay/[id]`) with Framer Motion animated progress bars, QRIS payment simulation, and unique per-order QR Codes via qrcode.react",
       "Designed a **6-page Cashier Dashboard** (Dashboard, Orders, Scan QR, Customers, Notifications, Revenue) with automatic cost calculation and real-time input validation",
     ],
     result: [
       "Platform delivered a **complete cashier-side end-to-end workflow** — from order entry and step-by-step status updates to pickup confirmation via QR scan",
-      "Customers can **monitor laundry status in real-time** from their phones without downloading an app or creating an account",
+      "Customers can **monitor laundry status in real-time** in the browser without downloading an app or creating an account",
       "**Two-way automated WhatsApp notifications** were successfully implemented: on order entry (receipt + tracking link) and when laundry is ready for pickup (confirmation + QRIS)",
       "Custom QR scanner runs **without heavy libraries** — jsQR + frame downscaling maintains decode accuracy even on low-end devices",
       "Laundry status synchronizes **instantly across browser tabs** via StorageEvent API, proving a serverless architecture without WebSocket",
@@ -308,7 +340,7 @@ def get_next_card():
     keyResults: [
       "Custom QR Scanner Without Heavy Libraries: Built a jsQR-based camera decoder with smart downscaling for high performance on low-end devices",
       "Two-Way Automated WhatsApp Notifications: Integrated deep link API with emoji-safe message templates for order receipts & pickup confirmations",
-      "Real-Time Cross-Tab Status Sync: Implemented live synchronization without WebSocket using StorageEvent API, letting customers track laundry remotely",
+      "Real-Time Cross-Tab Status Sync: Implemented live synchronization without WebSocket using StorageEvent API, keeping the cashier and customer pages in step",
     ],
     github: "https://github.com/aryayaya11/washtrack",
     demo: null,
@@ -397,7 +429,7 @@ useEffect(() => {
       "Implemented a **fully responsive layout** with custom CSS to ensure seamless performance across desktop, tablet, and mobile devices",
     ],
     result: [
-      "Identified **39,683 Ha** of total forest cover loss across Aceh province in 2025, directly impacting **1,136 villages**",
+      "Identified **39,683 Ha** of total forest cover loss across Aceh province in 2025, alongside **1,136 villages** affected by disasters",
       "Classified all 23 districts/cities dynamically, flagging **Bener Meriah under Emergency Watch** (both forest loss and disasters >= Q3)",
       "Discovered that **forest/land fires** constitute the dominant natural hazard, accounting for **64.8%** of all relevant disaster events",
       "Highlighted food security risks in **Aceh Utara**, which ranked #1 in rice production despite its Alert status due to high disaster vulnerability",
@@ -458,7 +490,7 @@ useEffect(() => {
     teamType: "Group Project",
     roleInGroup: "Streamlit Developer & Risk Analyst",
     myImpact: "Designed and built the Streamlit dashboard, performed multi-dimensional risk-reward matrix analysis (GWP vs. Claims), and mapped claim risk characteristics across different lines of business.",
-    whatILearned: "Learned to apply actuarial modeling concepts to large datasets (156k+ policies) in Python, manage modular application states, and design executive-facing BI dashboards.",
+    whatILearned: "Learned to apply actuarial modeling concepts to a large policy dataset in Python, manage modular application states, and design executive-facing BI dashboards.",
     images: [
       "/projects/axa/desktop/cover.png",
       "/projects/axa/ppt/slide-1.png",
@@ -488,7 +520,7 @@ useEffect(() => {
       { name: "Plotly", iconUrl: "https://cdn.simpleicons.org/plotly/3F4F75", color: "#3F4F75" },
       { name: "Pandas", iconUrl: "https://cdn.simpleicons.org/pandas/150458", color: "#150458" },
     ],
-    problem: "AXA Insurance held a massive portfolio of **156,301 active policies** but had no unified tool to evaluate profitability, assess reinsurance ROI, or **detect extreme claim outliers/fraud**. Static Excel reports made **real-time decision-making impossible** for executives.",
+    problem: "AXA Insurance held a **large policy portfolio** but had no unified tool to evaluate profitability, assess reinsurance ROI, or **detect extreme claim outliers/fraud**. Static Excel reports made **real-time decision-making impossible** for executives.",
     action: [
       "Engineered a **Streamlit web app** with 7 sequential analytical case studies navigable from a single persistent sidebar",
       "Built an interactive **Risk-Reward Matrix** (GWP vs. Total Claim) classifying segments into Cash Cow, High Risk-Return, Low Performer, and Bleeding",
@@ -499,16 +531,16 @@ useEffect(() => {
       "Packaged **modular architecture** (app.py, components.py, config.py) for maintainability",
     ],
     result: [
-      "Portfolio KPIs tracked: 156,301 active policies · **Rp 2.51 Triliun GWP** · 49.3% blended loss ratio",
-      "Risk-reward matrix revealed **Branch K contributes ~47% of national premium** — an extreme concentration risk",
-      "COB 4, 6, and 7 identified as **'Bleeding' segments**, with claims far exceeding premium income",
-      "Reinsurance reduced Gross LR to Net LR 45.79% (**↓3.55 pp**) — but cost Rp 353.29 Miliar in underwriting margin",
-      "**IQR outlier detection** flagged extreme claims; Channel B showed **0% outstanding reserves** (under-reserving risk)",
-      "Early-claim fraud indicator: significant % of claims appeared within **30 days of policy inception**",
+      "Portfolio KPIs in one view: active policies, **gross written premium (GWP)**, and blended loss ratio",
+      "Risk-reward matrix shows where premium is concentrated, so **concentration risk** by branch and channel is easy to spot",
+      "Segments whose claims exceed premium income are flagged as **'Bleeding'** for review",
+      "Reinsurance view compares **Gross LR and Net LR** next to the cost in underwriting margin",
+      "**IQR outlier detection** flags extreme claims and possible under-reserving per channel",
+      "Early-claim fraud indicator tracks claims filed within **30 days of policy inception**",
     ],
     keyResults: [
-      "Actuarial Modeling for 156,301 Policies: Optimized high-volume data visualization inside an interactive Streamlit application",
-      "Risk Mapping of Rp 2.51T Gross Written Premium: Analyzed loss ratios, branch performance, and under-reserving risks",
+      "Actuarial Modeling on a Large Policy Portfolio: Optimized high-volume data visualization inside an interactive Streamlit application",
+      "Risk Mapping of Gross Written Premium: Analyzed loss ratios, branch performance, and under-reserving risks",
       "7 Integrated Actuarial Case Studies: Engineered IQR claims outlier detection, vintage analytics, and reinsurance effectiveness",
     ],
     github: null,
@@ -693,7 +725,7 @@ filtered_df['Matrix Category'] = filtered_df.apply(
     result: [
       "Successfully scraped and cleaned a dataset of **304 Surabaya hotels** after outlier removal and handling empty values",
       "Segmented Surabaya accommodations into **3 distinct market tiers**: Cheap (Cluster 0: ≤ Rp 182,993.25), Midscale (Cluster 1: Rp 182,993.25 - Rp 285,998.50), and Premium (Cluster 2: ≥ Rp 285,998.50)",
-      "Significantly boosted prediction accuracy from a Random Forest baseline (R² 55.99%) to an optimized **Gradient Boosting Regressor achieving 80.11% R² score** and an RMSE of **Rp 100,719.52**",
+      "Significantly boosted prediction accuracy from a Random Forest baseline (R² 55.99%) to an optimized **Gradient Boosting Regressor (R² 80.11%)** and an RMSE of **Rp 100,719.52**",
       "Prevented target leakage effectively by separating price targets from hotel brand feature extractions (`is_budget`, `is_midscale`, `is_premium`) and feature interactions",
       "Revealed that the premium brand indicator (`is_premium`) and interaction features (`rating_x_log_review` and `facilities_x_rating`) are the top contributors to the model's feature importance",
       "Provided comprehensive performance evaluations comparing cluster prices, Elbow/Silhouette curves, feature importances, and actual vs. predicted price distributions",
@@ -701,7 +733,7 @@ filtered_df['Matrix Category'] = filtered_df.apply(
     keyResults: [
       "Dynamic Scraping of 304 Surabaya Hotels: Developed a Playwright async scraper to bypass dynamic loading and collect OTA market data",
       "K-Means Market Segmentation (K=3): Classified accommodations into Cheap, Midscale, and Premium tiers using physical features",
-      "80.11% R² Accuracy Gradient Boosting Model: Estimated nightly room prices accurately using leak-free feature engineering",
+      "Gradient Boosting Model (R² 80.11%): Estimated nightly room prices accurately using leak-free feature engineering",
     ],
     github: "https://github.com/aryayaya11/traveloka-segmentation-hotel",
     demo: null,
@@ -791,10 +823,10 @@ filtered_df['Matrix Category'] = filtered_df.apply(
       "Conducted descriptive analysis on annual rating trends, monthly volume spikes, keyword frequency maps, and developer response rates",
     ],
     result: [
-      "**K-Means Customer Segmentation (5 Clusters)**: Grouped reviews into 3 high-satisfaction clusters (Clusters 0, 1, 2, 4 with avg ratings >4.8★) and 1 massive technical issue cluster (Cluster 3 containing **33,035 reviews** with a low avg rating of **2.85★** focusing on error, update, login, and transfer issues)",
+      "**K-Means Customer Segmentation (5 Clusters)**: Grouped reviews into 4 high-satisfaction clusters (Clusters 0, 1, 2, 4 with avg ratings >4.8★) and 1 massive technical issue cluster (Cluster 3 containing **33,035 reviews** with a low avg rating of **2.85★** focusing on error, update, login, and transfer issues)",
       "**Binary Sentiment Polarization**: Revealed a strong 'love-hate' pattern where **65.6%** of users rated the app **5★** (highly satisfied with general stability) and **22.2%** rated it **1★** (encountered critical blockers), showing a highly polarized user experience",
       "**Outage & Device-Specific Crash Detection**: Uncovered a monthly rating low of **2.01★** in May 2023 due to a national IT outage, and pinpointed persistent crash complaints throughout 2024 on specific devices (e.g., Samsung A13) triggered by version `6.22.1` and `6.22.3` updates",
-      "**Granular Keyword Trouble Mapping**: Surfaced top user pain points including *Error & Crashes* in 7.8% of reviews (avg rating **1.92**), *Login & Access* in 5.3% (avg rating **2.12**), *SMS OTP delivery failures* with the lowest average score (2.4%, avg rating **1.66** due to balance charges without receiving codes), and resistance to migrating to the new *BYOND* app (0.8%, avg rating **2.66**)",
+      "**Granular Keyword Trouble Mapping**: Surfaced top user pain points including *Error & Crashes* in 7.8% of reviews (avg rating **1.92**), *Balance & Account* in 6.5% (avg rating **2.52**), *Login & Access* in 5.3% (avg rating **2.12**), *SMS OTP delivery failures* with the lowest average score (2.4%, avg rating **1.66** due to balance charges without receiving codes), and resistance to migrating to the new *BYOND* app (0.8%, avg rating **2.66**)",
       "**Developer Support Performance Audit**: Audited developer responsiveness showing they replied to **99.86%** of all reviews, focusing heavily on critical issues by replying to **99.6%** of 1-star and **99.9%** of 2-star reviews (with an average response time of 2.36 days)",
     ],
     keyResults: [
@@ -904,7 +936,7 @@ df['clean_content'] = df['content'].apply(preprocess_text_fast)`
       "Demonstrated the **trade-off between model complexity and generalization** across three distinct architectures",
     ],
     keyResults: [
-      "99.12% Train Accuracy with XGBoost: Trained a binary classifier using TF-IDF text features to separate human vs AI writing",
+      "83.28% Test Accuracy with XGBoost: Trained a binary classifier using TF-IDF text features to separate human vs AI writing",
       "Benchmarking of 3 ML/DL Models: Compared the performance metrics of XGBoost against transformer BERT and DistilBERT models",
       "Preprocessing & Evaluation of 4,051 Samples: Automated essay text cleaning, vocabulary EDA, and confusion matrix auditing",
     ],
@@ -1064,7 +1096,22 @@ export const certifications = [
     ],
     color: "from-emerald-500/20 to-teal-500/20",
     badgeColor: "bg-emerald-500/20 text-emerald-500 border-emerald-500/30",
-  }
+  },
+  {
+    id: "cisco-intro-cybersecurity",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    year: "2026",
+    images: ["/certifications/cisco/introduction-to-cybersecurity.jpg"],
+    topics: [
+      "Cybersecurity Fundamentals",
+      "Threats, Attacks & Vulnerabilities",
+      "Personal Online Safety",
+      "Organizational Security",
+    ],
+    color: "from-cyan-500/20 to-blue-500/20",
+    badgeColor: "bg-cyan-500/20 text-cyan-500 border-cyan-500/30",
+  },
 ];
 
 export const awards = [

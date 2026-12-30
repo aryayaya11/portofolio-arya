@@ -119,7 +119,7 @@ export function TechIconGrid({ icons }: { icons: TechIcon[] }) {
           <img
             src={tool.iconUrl}
             alt={tool.name}
-            className="w-5 h-5 object-contain"
+            className={`w-5 h-5 object-contain ${tool.color === "#ffffff" ? "invert dark:invert-0" : ""}`}
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = "none";
             }}

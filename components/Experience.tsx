@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, MouseEvent as ReactMouseEvent } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 import { useLanguage } from "@/components/LanguageContext";
@@ -14,6 +15,7 @@ const fadeUp = {
 };
 
 function ExperienceGallery({ images, onImageClick }: { images: string[], onImageClick: (images: string[], index: number) => void }) {
+  const { language } = useLanguage();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [showLeft, setShowLeft] = useState(false);
   const [showRight, setShowRight] = useState(false);
@@ -45,7 +47,7 @@ function ExperienceGallery({ images, onImageClick }: { images: string[], onImage
     <div className="relative mt-6 group/gallery">
       {/* Left Arrow */}
       {showLeft && (
-        <button 
+        <button aria-label={language === "en" ? "Previous photo" : "Foto sebelumnya"} 
           onClick={(e) => scroll('left', e)} 
           className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full opacity-0 group-hover/gallery:opacity-100 transition-opacity"
         >
@@ -66,10 +68,12 @@ function ExperienceGallery({ images, onImageClick }: { images: string[], onImage
             onClick={() => onImageClick(images, idx)}
             className="snap-start shrink-0 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800/80 cursor-zoom-in"
           >
-            <img 
+            <Image 
               src={img} 
-              alt={`Experience highlight ${idx + 1}`} 
-              loading="lazy"
+              alt={`${language === "en" ? "Experience photo" : "Foto pengalaman"} ${idx + 1}`} 
+              width={576}
+              height={352}
+              sizes="288px"
               className="w-64 h-40 sm:w-72 sm:h-44 object-cover hover:opacity-90 hover:scale-105 transition-all duration-300" 
             />
           </div>
@@ -78,7 +82,7 @@ function ExperienceGallery({ images, onImageClick }: { images: string[], onImage
 
       {/* Right Arrow */}
       {showRight && (
-        <button 
+        <button aria-label={language === "en" ? "Next photo" : "Foto berikutnya"} 
           onClick={(e) => scroll('right', e)} 
           className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full opacity-0 group-hover/gallery:opacity-100 transition-opacity"
         >
@@ -93,6 +97,21 @@ export default function Experience() {
   const { language } = useLanguage();
   const { experiences } = portfolioData[language];
   const [selectedImageContext, setSelectedImageContext] = useState<{images: string[], index: number} | null>(null);
+
+  useEffect(() => {
+    if (!selectedImageContext) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImageContext(null);
+      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) {
+        setSelectedImageContext((prev) =>
+          prev ? { ...prev, index: (prev.index + step + prev.images.length) % prev.images.length } : null
+        );
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedImageContext]);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -198,14 +217,14 @@ export default function Experience() {
                   exit={{ scale: 0.95, opacity: 0 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   src={selectedImageContext.images[selectedImageContext.index]}
-                  alt="Expanded view"
+                  alt={language === "en" ? "Enlarged photo" : "Foto diperbesar"}
                   className="max-w-full max-h-[85vh] rounded-xl object-contain shadow-2xl cursor-default transition-opacity duration-300"
                 />
             </div>
             
             {selectedImageContext.images.length > 1 && (
               <>
-                <button 
+                <button aria-label={language === "en" ? "Previous photo" : "Foto sebelumnya"} 
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedImageContext(prev => prev ? { ...prev, index: prev.index === 0 ? prev.images.length - 1 : prev.index - 1 } : null);
@@ -214,7 +233,7 @@ export default function Experience() {
                 >
                   <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
                 </button>
-                <button 
+                <button aria-label={language === "en" ? "Next photo" : "Foto berikutnya"} 
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedImageContext(prev => prev ? { ...prev, index: prev.index === prev.images.length - 1 ? 0 : prev.index + 1 } : null);
@@ -231,7 +250,7 @@ export default function Experience() {
             )}
 
             {/* Close Button */}
-            <button 
+            <button aria-label={language === "en" ? "Close photo" : "Tutup foto"} 
               onClick={() => setSelectedImageContext(null)}
               className="absolute top-6 right-6 p-2 rounded-full bg-black/40 hover:bg-black/70 text-white/70 hover:text-white transition-all backdrop-blur-md border border-white/10 shadow-lg"
             >

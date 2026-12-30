@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { portfolioData } from "@/data/portfolio";
 const { personalInfo } = portfolioData.en;
+import { siteUrl } from "@/lib/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageProvider } from "@/components/LanguageContext";
@@ -19,6 +20,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: `${personalInfo.name} — Data Analyst & Business Intelligence`,
   description: `Portfolio of ${personalInfo.name}, a Data Science student at ${personalInfo.university} specializing in data analytics, business intelligence, and machine learning. ${personalInfo.tagline}`,
   keywords: [

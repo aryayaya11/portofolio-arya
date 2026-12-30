@@ -1,12 +1,14 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { motion } from "framer-motion";
 
 export function LanguageToggle() {
   const { language, setLanguage } = useLanguage();
   const [mounted, setMounted] = React.useState(false);
+  const place = usePathname() === "/" ? "top-3 right-[126px]" : "bottom-6 left-[84px]";
 
   React.useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -15,7 +17,7 @@ export function LanguageToggle() {
 
   if (!mounted) {
     return (
-      <div className="fixed bottom-6 left-[84px] md:bottom-auto md:left-auto md:top-4 md:right-[84px] z-[100] w-20 h-12 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm" />
+      <div className={`fixed ${place} md:bottom-auto md:left-auto md:top-4 md:right-[84px] z-[100] w-20 h-12 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm`} />
     );
   }
 
@@ -24,10 +26,11 @@ export function LanguageToggle() {
   };
 
   return (
-    <div
+    <button
+      type="button"
       onClick={toggleLanguage}
-      className="fixed bottom-6 left-[84px] md:bottom-auto md:left-auto md:top-4 md:right-[84px] z-[100] flex items-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full p-1 shadow-sm h-12 w-20 cursor-pointer hover:shadow-md transition-shadow select-none"
-      aria-label="Toggle language"
+      className={`fixed ${place} md:bottom-auto md:left-auto md:top-4 md:right-[84px] z-[100] flex items-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full p-1 shadow-sm h-12 w-20 cursor-pointer hover:shadow-md transition-shadow select-none`}
+      aria-label={language === "en" ? "Switch to Indonesian" : "Ganti ke Bahasa Inggris"}
       title={language === "en" ? "Switch to Indonesian" : "Ganti ke Bahasa Inggris"}
     >
       <motion.div
@@ -53,6 +56,6 @@ export function LanguageToggle() {
           </span>
         </div>
       </div>
-    </div>
+    </button>
   );
 }

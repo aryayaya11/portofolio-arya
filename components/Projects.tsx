@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 import { useLanguage } from "@/components/LanguageContext";
@@ -122,10 +123,12 @@ export default function Projects() {
                   <div className="flex flex-col h-full rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 group-hover:shadow-2xl group-hover:border-zinc-300 dark:group-hover:border-zinc-700 transition-colors transition-shadow duration-300">
                     {/* Image */}
                     <div className="relative h-48 overflow-hidden bg-zinc-100 dark:bg-zinc-900 shrink-0">
-                      <img
+                      <Image
                         src={p.images[0]}
                         alt={p.title}
-                        loading="lazy"
+                        width={960}
+                        height={384}
+                        sizes="(min-width: 768px) 480px, 100vw"
                         className="w-full h-full object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
                       />
                       
@@ -140,7 +143,7 @@ export default function Projects() {
                       {p.featured && (
                         <div className="absolute top-4 right-4">
                           <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-zinc-900/90 dark:bg-white/90 text-white dark:text-zinc-900 backdrop-blur-sm">
-                            Featured
+                            {language === 'en' ? 'Featured' : 'Unggulan'}
                           </span>
                         </div>
                       )}
@@ -175,7 +178,7 @@ export default function Projects() {
                       <div className="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800 mt-auto">
                         <span className="text-xs font-medium text-zinc-500 dark:text-zinc-500">{p.year}</span>
                         <Link href={`/projects/${p.id}`} className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-white hover:opacity-70 transition-opacity">
-                          View Details
+                          {language === 'en' ? 'View Details' : 'Lihat Detail'}
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
@@ -194,7 +197,7 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             className="text-center py-20 text-zinc-600 dark:text-zinc-400"
           >
-            No projects in this category yet.
+            {language === 'en' ? 'No projects in this category yet.' : 'Belum ada proyek di kategori ini.'}
           </motion.div>
         )}
       </div>

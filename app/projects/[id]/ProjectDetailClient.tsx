@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, type PanInfo } from "framer-motion";
 import Link from "next/link";
 import type { Project } from "@/data/portfolio";
@@ -175,7 +176,7 @@ function DeviceShowcase({ project }: { project: Project }) {
   if (availableTabs.length === 0) {
     return (
       <div className="flex flex-col sm:flex-row items-center sm:items-end justify-center gap-10 py-12 px-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
-        <div className="text-zinc-500 dark:text-zinc-400 text-sm">No preview available.</div>
+        <div className="text-zinc-500 dark:text-zinc-400 text-sm">{language === "en" ? "No preview available." : "Belum ada pratinjau."}</div>
       </div>
     );
   }
@@ -189,13 +190,13 @@ function DeviceShowcase({ project }: { project: Project }) {
       className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/30 overflow-hidden"
     >
       {/* Device tab bar */}
-      <div className="flex items-center gap-1 px-6 pt-6 pb-4 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="flex items-center gap-1 px-6 pt-6 pb-4 border-b border-zinc-200 dark:border-zinc-800 overflow-x-auto scrollbar-hide" style={{ scrollbarWidth: "none" }}>
         {availableTabs.map(({ key, label, Icon }) => (
           <button
             key={key}
             id={`device-tab-${key}`}
             onClick={() => handleTabChange(key)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 ${
+            className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 ${
               activeTab === key
                 ? "text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 shadow-sm"
                 : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 border border-transparent"
@@ -208,8 +209,8 @@ function DeviceShowcase({ project }: { project: Project }) {
 
         {/* Image counter */}
         {activeTab !== "code" && images.length > 1 && (
-          <div className="ml-auto flex items-center gap-2">
-            <button
+          <div className="ml-auto shrink-0 flex items-center gap-2">
+            <button aria-label={language === "en" ? "Previous photo" : "Foto sebelumnya"}
               onClick={() => setImgIndex((prev) => (prev - 1 + images.length) % images.length)}
               className="p-1 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
             >
@@ -218,7 +219,7 @@ function DeviceShowcase({ project }: { project: Project }) {
             <span className="text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums w-12 text-center">
               {imgIndex + 1} / {images.length}
             </span>
-            <button
+            <button aria-label={language === "en" ? "Next photo" : "Foto berikutnya"}
               onClick={() => setImgIndex((prev) => (prev + 1) % images.length)}
               className="p-1 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
             >
@@ -233,13 +234,13 @@ function DeviceShowcase({ project }: { project: Project }) {
         {/* Overlay Navigation Buttons */}
         {activeTab !== "code" && images.length > 1 && (
           <>
-            <button
+            <button aria-label={language === "en" ? "Previous photo" : "Foto sebelumnya"}
               onClick={() => setImgIndex((prev) => (prev - 1 + images.length) % images.length)}
               className="absolute left-4 top-1/2 -translate-y-1/2 p-2.5 sm:p-3 rounded-full bg-white/95 dark:bg-zinc-900/95 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 shadow-md opacity-0 group-hover/showcase:opacity-100 transition-all duration-300 z-30 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"
             >
               <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
-            <button
+            <button aria-label={language === "en" ? "Next photo" : "Foto berikutnya"}
               onClick={() => setImgIndex((prev) => (prev + 1) % images.length)}
               className="absolute right-4 top-1/2 -translate-y-1/2 p-2.5 sm:p-3 rounded-full bg-white/95 dark:bg-zinc-900/95 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 shadow-md opacity-0 group-hover/showcase:opacity-100 transition-all duration-300 z-30 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"
             >
@@ -312,10 +313,12 @@ function DeviceShowcase({ project }: { project: Project }) {
                       : "overflow-y-auto scrollbar-thin"
                   } bg-white dark:bg-zinc-900`}
                 >
-                  <img
+                  <Image
                     src={images[imgIndex]}
                     alt={`${project.title} — ${activeTab} view ${imgIndex + 1}`}
-                    loading="lazy"
+                    width={1920}
+                    height={1080}
+                    sizes="(min-width: 1024px) 960px, 100vw"
                     className={`w-full block ${
                       activeTab === "presentation"
                         ? "h-full object-contain bg-zinc-950"
@@ -331,15 +334,24 @@ function DeviceShowcase({ project }: { project: Project }) {
         </AnimatePresence>
       </div>
 
+      {project.isConfidential && activeTab !== "code" && (
+        <p className="px-6 pb-6 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          {language === "en"
+            ? "Client figures in these images are blurred because the data is confidential."
+            : "Angka klien di gambar ini diburamkan karena datanya rahasia."}
+        </p>
+      )}
+
       {/* Dot indicators */}
       {activeTab !== "code" && images.length > 1 && (
         <div className="flex justify-center gap-1.5 pb-6">
           {images.map((_, i) => (
             <button
               key={i}
+              aria-label={`${language === "en" ? "Photo" : "Foto"} ${i + 1}`}
               onClick={() => setImgIndex(i)}
               className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                i === imgIndex ? "bg-zinc-900 scale-125" : "bg-zinc-300"
+                i === imgIndex ? "bg-zinc-900 dark:bg-white scale-125" : "bg-zinc-300 dark:bg-zinc-600"
               }`}
             />
           ))}

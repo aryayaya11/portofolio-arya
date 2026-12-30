@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useState, MouseEvent as ReactMouseEvent } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 import { useLanguage } from "@/components/LanguageContext";
@@ -35,6 +36,7 @@ const fadeUp = (delay = 0) => ({
 });
 
 function CertCard({ cert, onImageClick }: { cert: Certification, onImageClick: (images: string[], index: number) => void }) {
+  const { language } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const nextSlide = (e: ReactMouseEvent) => {
@@ -56,11 +58,13 @@ function CertCard({ cert, onImageClick }: { cert: Certification, onImageClick: (
           onClick={() => onImageClick(cert.images, currentSlide)}
         >
           {cert.images.map((img: string, idx: number) => (
-            <img 
+            <Image 
               key={idx}
               src={img} 
               alt={`${cert.title} - Photo ${idx + 1}`} 
-              loading="lazy"
+              width={960}
+              height={400}
+              sizes="(min-width: 768px) 480px, 100vw"
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'}`} 
             />
           ))}
@@ -68,13 +72,13 @@ function CertCard({ cert, onImageClick }: { cert: Certification, onImageClick: (
           {/* Slider Controls */}
           {cert.images.length > 1 && (
             <>
-              <button 
+              <button aria-label={language === "en" ? "Previous photo" : "Foto sebelumnya"} 
                 onClick={prevSlide}
                 className="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-black/40 hover:bg-black/60 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
-              <button 
+              <button aria-label={language === "en" ? "Next photo" : "Foto berikutnya"} 
                 onClick={nextSlide}
                 className="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-black/40 hover:bg-black/60 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
               >
@@ -120,6 +124,7 @@ function CertCard({ cert, onImageClick }: { cert: Certification, onImageClick: (
 }
 
 function AwardCard({ award, onImageClick }: { award: Award, onImageClick: (images: string[], index: number) => void }) {
+  const { language } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const nextSlide = (e: ReactMouseEvent) => {
@@ -141,11 +146,13 @@ function AwardCard({ award, onImageClick }: { award: Award, onImageClick: (image
           onClick={() => onImageClick(award.images, currentSlide)}
         >
           {award.images.map((img: string, idx: number) => (
-            <img 
+            <Image 
               key={idx}
               src={img} 
               alt={`${award.title} - Photo ${idx + 1}`} 
-              loading="lazy"
+              width={960}
+              height={400}
+              sizes="(min-width: 768px) 480px, 100vw"
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'}`} 
             />
           ))}
@@ -153,13 +160,13 @@ function AwardCard({ award, onImageClick }: { award: Award, onImageClick: (image
           {/* Slider Controls */}
           {award.images.length > 1 && (
             <>
-              <button 
+              <button aria-label={language === "en" ? "Previous photo" : "Foto sebelumnya"} 
                 onClick={prevSlide}
                 className="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-black/40 hover:bg-black/60 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
-              <button 
+              <button aria-label={language === "en" ? "Next photo" : "Foto berikutnya"} 
                 onClick={nextSlide}
                 className="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-black/40 hover:bg-black/60 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
               >
@@ -199,6 +206,21 @@ export default function CertificationsAwards() {
   const { language } = useLanguage();
   const { certifications, awards } = portfolioData[language];
   const [selectedImageContext, setSelectedImageContext] = useState<{images: string[], index: number} | null>(null);
+
+  useEffect(() => {
+    if (!selectedImageContext) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImageContext(null);
+      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) {
+        setSelectedImageContext((prev) =>
+          prev ? { ...prev, index: (prev.index + step + prev.images.length) % prev.images.length } : null
+        );
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedImageContext]);
 
   return (
     <section id="achievements" className="min-h-screen flex flex-col justify-center py-24 md:py-32 bg-white dark:bg-zinc-950 transition-colors duration-300">
@@ -263,14 +285,14 @@ export default function CertificationsAwards() {
                 <img
                   key={selectedImageContext.index}
                   src={selectedImageContext.images[selectedImageContext.index]}
-                  alt="Expanded view"
+                  alt={language === "en" ? "Enlarged photo" : "Foto diperbesar"}
                   className="max-w-full max-h-[85vh] object-contain transition-opacity duration-300"
                 />
             </div>
             
             {selectedImageContext.images.length > 1 && (
               <>
-                <button 
+                <button aria-label={language === "en" ? "Previous photo" : "Foto sebelumnya"} 
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedImageContext(prev => prev ? { ...prev, index: prev.index === 0 ? prev.images.length - 1 : prev.index - 1 } : null);
@@ -279,7 +301,7 @@ export default function CertificationsAwards() {
                 >
                   <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
                 </button>
-                <button 
+                <button aria-label={language === "en" ? "Next photo" : "Foto berikutnya"} 
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedImageContext(prev => prev ? { ...prev, index: prev.index === prev.images.length - 1 ? 0 : prev.index + 1 } : null);
@@ -296,7 +318,7 @@ export default function CertificationsAwards() {
             )}
 
             {/* Close Button */}
-            <button 
+            <button aria-label={language === "en" ? "Close photo" : "Tutup foto"} 
               onClick={() => setSelectedImageContext(null)}
               className="absolute top-6 right-6 p-2 rounded-full bg-black/40 hover:bg-black/70 text-white/70 hover:text-white transition-all backdrop-blur-md border border-white/10 shadow-lg"
             >

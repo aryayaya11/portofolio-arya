@@ -11,8 +11,8 @@ export default function LoadingScreen() {
     // Lock body scrolling during load
     document.body.style.overflow = "hidden";
 
-    // Progress tick configuration (total ~1200ms)
-    const duration = 1200;
+    // Progress tick configuration (total ~700ms)
+    const duration = 700;
     const intervalTime = 15;
     const step = 100 / (duration / intervalTime);
 
@@ -25,7 +25,7 @@ export default function LoadingScreen() {
           setTimeout(() => {
             setIsDone(true);
             document.body.style.overflow = "";
-          }, 300);
+          }, 100);
           return 100;
         }
         return next;
@@ -61,9 +61,9 @@ export default function LoadingScreen() {
               transition={{ duration: 0.6, ease: "easeOut" }}
               className="text-center mb-8"
             >
-              <h1 className="text-3xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white via-zinc-300 to-zinc-500">
+              <p className="text-3xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white via-zinc-300 to-zinc-500">
                 ARYA PUTRA
-              </h1>
+              </p>
               <p className="text-[10px] tracking-[0.25em] text-zinc-400 mt-2.5 uppercase font-medium">
                 Data Science & Analytics
               </p>

@@ -21,6 +21,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  React.useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const setLanguage = React.useCallback((lang: Language) => {
     setLanguageState(lang);
     localStorage.setItem("portfolio-lang", lang);

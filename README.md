@@ -1,6 +1,6 @@
 # Arya Putra Permana — Professional Portfolio Website
 
-[![Next.js](https://img.shields.io/badge/Next.js-15.0-black?logo=next.js&style=flat-square)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&style=flat-square)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.0-blue?logo=react&style=flat-square)](https://react.dev/)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.0-38B2AC?logo=tailwindcss&style=flat-square)](https://tailwindcss.com/)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.0-F024B6?logo=framer&style=flat-square)](https://www.framer.com/motion/)
@@ -54,7 +54,7 @@ portofolio-arya/
 Follow these steps to run the portfolio website on your local development machine:
 
 ### 1. Prerequisites
-Ensure you have [Node.js](https://nodejs.org/) installed (v18.x or higher recommended).
+Ensure you have [Node.js](https://nodejs.org/) installed (v22.x or higher recommended).
 
 ### 2. Install Dependencies
 Clone the repository, navigate into the project directory, and install dependencies:
